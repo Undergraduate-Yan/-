@@ -1,0 +1,16 @@
+后端：
+cd 项目根目录
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python -m backend.app.main
+
+前端：
+cd 项目根目录\frontend
+npm.cmd ci
+npm.cmd run dev
+
+浏览器访问：
+http://127.0.0.1:5173
+
+模型文件放置：
+把训练好的 .pt 或 .onnx 文件复制到 项目根目录\models

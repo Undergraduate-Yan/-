@@ -1,0 +1,9 @@
+[project]
+name = "water-surface-trash-detection"
+version = "0.1.0"
+description = "YOLO-based public-dataset water surface trash detection system."
+requires-python = ">=3.11,<3.12"
+readme = "README.md"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

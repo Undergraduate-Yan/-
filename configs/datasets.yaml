@@ -1,0 +1,81 @@
+target:
+  names:
+    0: trash
+    1: non_trash_float
+  include_scenes:
+    - nearshore sea surface
+    - harbor water
+    - waterway
+    - river or lake surface
+    - shallow water floating objects
+  exclude_scenes:
+    - dry beach sand
+    - street or land trash
+    - deep underwater
+    - sonar
+    - satellite remote sensing
+
+sources:
+  - id: haida
+    name: HAIDA / marine trash aerial dataset
+    url: https://github.com/LiaoSteve/Trash-dataset-and-object-detection
+    role: primary trash aerial dataset
+    expected_target_class: trash
+    notes: Keep water-dominant nearshore/aerial samples; filter dry beach or land-dominant images.
+  - id: river_floating_debris
+    name: River Floating Debris Dataset
+    url: https://figshare.com/articles/dataset/__zip/24123666
+    role: supplemental drone water-surface trash dataset
+    expected_target_class: trash
+    notes: DJI Mini2 aerial water surface floating debris.
+  - id: iwhr_floater
+    name: IWHR_AI_Lable_Floater_V1
+    url: https://figshare.com/articles/dataset/IWHR_AI_Lable_Floater_V1_An_annotated_Dataset_and_Benchmark_for_Detecting_Floating_Debris_in_Inland_Waters/27376851
+    role: supplemental floating debris dataset
+    expected_target_class: trash
+    notes: Water-surface floating debris; useful for reflections and water texture variance.
+  - id: afo
+    name: AFO aerial dataset of floating objects
+    url: https://www.kaggle.com/datasets/jangsienicajzkowy/afo-aerial-dataset-of-floating-objects
+    role: non-trash floating object dataset
+    expected_target_class: non_trash_float
+    notes: Map people, boats, buoys, kayaks, boards and similar water objects to non_trash_float.
+  - id: flow_img
+    name: FloW_IMG floating bottle dataset
+    url: https://mp.weixin.qq.com/s/g8pd2tP0PRmrGcVfT-eD9Q
+    role: supplemental water-surface floating trash dataset
+    expected_target_class: trash
+    notes: "Download from the original source page when available, then place images and VOC XML annotations under dataset/raw/flow_img/."
+
+class_mapping:
+  trash:
+    - trash
+    - garbage
+    - litter
+    - debris
+    - plastic
+    - plastic_bottle
+    - bottle
+    - bag
+    - plastic_bag
+    - cup
+    - can
+    - carton
+    - foam
+    - styrofoam
+    - waste
+    - floater
+    - floating_debris
+  non_trash_float:
+    - person
+    - human
+    - swimmer
+    - boat
+    - ship
+    - kayak
+    - canoe
+    - buoy
+    - sailboat
+    - paddleboard
+    - board
+    - surfboard

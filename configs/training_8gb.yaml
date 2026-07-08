@@ -1,0 +1,125 @@
+profiles:
+  nano:
+    model: yolo11n.pt
+    imgsz: 1024
+    batch: 8
+    epochs: 100
+    patience: 30
+    workers: 4
+  small:
+    model: yolo11s.pt
+    imgsz: 1024
+    batch: 4
+    epochs: 150
+    patience: 40
+    workers: 4
+  small_1280:
+    model: yolo11s.pt
+    imgsz: 1280
+    batch: 2
+    epochs: 150
+    patience: 40
+    workers: 4
+  medium_experimental:
+    model: yolo11m.pt
+    imgsz: 1024
+    batch: 2
+    epochs: 150
+    patience: 40
+    workers: 4
+  small_reflection_finetune:
+    model: models/water_trash_yolo11s_best.pt
+    imgsz: 1024
+    batch: 4
+    epochs: 80
+    patience: 25
+    workers: 4
+    lr0: 0.003
+    lrf: 0.02
+    close_mosaic: 10
+    hsv_s: 0.6
+    hsv_v: 0.55
+    degrees: 4.0
+    translate: 0.12
+    scale: 0.55
+    perspective: 0.001
+    mosaic: 0.5
+    mixup: 0.08
+    erasing: 0.5
+  small_reflection_1280:
+    model: models/water_trash_yolo11s_best.pt
+    imgsz: 1280
+    batch: 2
+    epochs: 60
+    patience: 20
+    workers: 4
+    lr0: 0.002
+    lrf: 0.02
+    close_mosaic: 10
+    hsv_s: 0.6
+    hsv_v: 0.55
+    degrees: 4.0
+    translate: 0.12
+    scale: 0.55
+    perspective: 0.001
+    mosaic: 0.45
+    mixup: 0.08
+    erasing: 0.5
+  small_hard_v2_1280:
+    model: models/water_trash_yolo11s_hard_v1.pt
+    imgsz: 1280
+    batch: 2
+    epochs: 100
+    patience: 30
+    workers: 4
+    lr0: 0.0012
+    lrf: 0.015
+    close_mosaic: 12
+    hsv_s: 0.55
+    hsv_v: 0.45
+    degrees: 3.0
+    translate: 0.10
+    scale: 0.45
+    perspective: 0.0008
+    mosaic: 0.35
+    mixup: 0.04
+    erasing: 0.45
+  small_hard_v2_1024:
+    model: models/water_trash_yolo11s_hard_v1.pt
+    imgsz: 1024
+    batch: 4
+    epochs: 100
+    patience: 30
+    workers: 4
+    lr0: 0.0015
+    lrf: 0.015
+    close_mosaic: 12
+    hsv_s: 0.55
+    hsv_v: 0.45
+    degrees: 3.0
+    translate: 0.10
+    scale: 0.45
+    perspective: 0.0008
+    mosaic: 0.40
+    mixup: 0.04
+    erasing: 0.45
+
+common:
+  optimizer: auto
+  cos_lr: true
+  close_mosaic: 15
+  cache: false
+  amp: true
+  seed: 42
+  degrees: 5.0
+  translate: 0.1
+  scale: 0.5
+  shear: 0.0
+  perspective: 0.0005
+  flipud: 0.0
+  fliplr: 0.5
+  hsv_h: 0.015
+  hsv_s: 0.45
+  hsv_v: 0.35
+  mosaic: 0.7
+  mixup: 0.05

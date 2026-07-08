@@ -1,0 +1,7 @@
+path: ../dataset/yolo/water_trash
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: trash
+  1: non_trash_float
